@@ -1,0 +1,79 @@
+{
+  "tribeData": {
+    "pllogistics": {
+      "idx": -1,
+      "color": 14431301,
+      "category": 2,
+      "priceTier": 0,
+      "language": "lung,men,si,ra,cu,sa,la,te,ran,o,tor,ki,ve,ro,ma,lo,go",
+      "skins": ["plnight"],
+      "startingTech": ["basic", "organization"],
+      "startingResource": ["fruit", "fruit"],
+      "startingUnit": "pltexas",
+      "unitOverrides": {
+        "warrior": "pltexas",
+        "rider": "pllappland",
+        "defender": "plcroissant",
+        "archer": "plexusiai",
+        "catapult": "pllemuen",
+        "knight": "plmostima",
+        "mindbender": "plsora",
+        "swordsman": "plbison",
+        "giant": "plemperor"
+      },
+      "preview": [
+        {"x": 3, "y": 3, "terrainType": "field", "resourceType": "none", "unitType": "pltexas"},
+        {"x": 5, "y": 4, "terrainType": "field", "resourceType": "none", "unitType": "pllemuen"},
+        {"x": 3, "y": 5, "terrainType": "field", "resourceType": "none", "unitType": "pllappland"},
+        {"x": 2, "y": 4, "terrainType": "field", "resourceType": "none", "unitType": "plcroissant"},
+        {"x": 4, "y": 2, "terrainType": "field", "resourceType": "none", "unitType": "plsora"},
+        {"x": 2, "y": 1, "terrainType": "field", "resourceType": "none", "unitType": "plexusiai"},
+        {"x": 1, "y": 2, "terrainType": "field", "resourceType": "none", "unitType": "plmostima"},
+        {"x": 2, "y": 3, "terrainType": "field", "resourceType": "none", "unitType": "plbison"},
+        {"x": 3, "y": 4, "terrainType": "field", "resourceType": "none", "unitType": "plemperor"},
+        {"x": 1, "y": 3, "terrainType": "water", "resourceType": "none", "unitType": "scoutship"},
+        {"x": 3, "y": 1, "terrainType": "water", "resourceType": "none", "unitType": "bombership"}
+      ]
+    }
+  },
+  "skinData": {"plnight": {"color": 4282821}},
+  "unitData": {
+    "pltexas": {
+      "idx": -1, "cost": 2, "health": 100, "attack": 10, "defence": 20, "movement": 1, "range": 1,
+      "weapon": "sword", "unitAbilities": ["dash", "fortify", "land"]
+    },
+    "pllappland": {
+      "idx": -1, "cost": 3, "health": 100, "attack": 20, "defence": 10, "movement": 1, "range": 2,
+      "weapon": "sword", "unitAbilities": ["dash", "escape", "fortify", "land"]
+    },
+    "plcroissant": {
+      "idx": -1, "cost": 3, "health": 150, "attack": 10, "defence": 30, "movement": 1, "range": 1,
+      "weapon": "sword", "unitAbilities": ["fortify", "land"]
+    },
+    "plexusiai": {
+      "idx": -1, "cost": 3, "health": 100, "attack": 10, "defence": 10, "movement": 1, "range": 3,
+      "weapon": "gun", "unitAbilities": ["dash", "doubleattack", "fortify", "land"]
+    },
+    "pllemuen": {
+      "idx": -1, "cost": 8, "health": 100, "attack": 30, "defence": 0, "movement": 1, "range": 3,
+      "weapon": "gun", "unitAbilities": ["stiff", "land"]
+    },
+    "plmostima": {
+      "idx": -1, "cost": 8, "health": 100, "attack": 30, "defence": 10, "movement": 3, "range": 1,
+      "weapon": "magic", "unitAbilities": ["dash", "persist", "fortify", "land"]
+    },
+    "plsora": {
+      "idx": -1, "cost": 5, "health": 100, "attack": 0, "defence": 10, "movement": 1, "range": 1,
+      "weapon": "magic", "unitAbilities": ["heal", "convert", "stiff", "land"]
+    },
+    "plbison": {
+      "idx": -1, "cost": 5, "health": 150, "attack": 30, "defence": 30, "movement": 1, "range": 1,
+      "weapon": "sword", "unitAbilities": ["dash", "land"], "promotionLimit": 3
+    },
+    "plemperor": {
+      "idx": -1, "cost": 10, "health": 400, "attack": 50, "defence": 40, "movement": 1, "range": 1,
+      "hidden": true, "weapon": "club", "unitAbilities": ["static", "land"], "promotionLimit": 0,
+      "embarksTo": "juggernaut"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "id": "penguin_smoketest",
+  "version": "0.1.0",
+  "authors": ["Penguin Logistics Mod"],
+  "dependencies": [{"id": "penguin_logistics"}]
+}

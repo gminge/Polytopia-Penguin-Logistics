@@ -1,0 +1,9 @@
+{
+  "id": "penguin_logistics",
+  "name": "Arknights · Penguin Logistics",
+  "description": "Lead nine Penguin Logistics operators on land and at sea, with five active skills, Croissant’s shield, Sora’s aura, custom cities and landscapes, and the original theme Neon Dispatch.",
+  "version": "0.8.0",
+  "authors": ["Penguin Logistics Mod"],
+  "dependencies": [{"id": "polytopia", "min": "2.18.3.16970"}],
+  "client": false
+}
