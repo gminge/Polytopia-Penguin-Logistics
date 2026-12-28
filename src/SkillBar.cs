@@ -1,5 +1,6 @@
 using HarmonyLib;
 using Il2CppInterop.Runtime;
+using Polytopia.Data;
 
 namespace PenguinLogistics;
 
@@ -201,9 +202,27 @@ internal static class SkillBar
             : $"{value} + {bonus / 100f:0.##} = {total:0.##}";
     }
 
+    // The popup receives the shared hull's abilities. Add Dash to a display copy only.
+    [HarmonyPrefix, HarmonyPatch(typeof(UnitPopup), nameof(UnitPopup.AddAbilityButtons))]
+    private static void ShowEmperorDash(UnitPopup __instance,
+        ref Il2CppSystem.Collections.Generic.List<UnitAbility.Type> abilities)
+    {
+        if (__instance.unit == null || !Operators.IsEmperorShip(__instance.unit.UnitState) ||
+            abilities == null || abilities.Contains(UnitAbility.Type.Dash)) return;
+        var display = new Il2CppSystem.Collections.Generic.List<UnitAbility.Type>();
+        foreach (var ability in abilities) display.Add(ability);
+        display.Add(UnitAbility.Type.Dash);
+        abilities = display;
+    }
+
     [HarmonyPostfix, HarmonyPatch(typeof(InteractionBar), nameof(InteractionBar.GetUnitTip))]
     private static void Tip(Unit unit, ref string __result)
     {
+        if (Operators.IsEmperorShip(unit?.UnitState))
+        {
+            __result = Localization.Get("pl.emperor.tip");
+            return;
+        }
         if (Croissant.Remaining(GameManager.GameState, unit?.UnitState) is int turns)
         {
             __result = turns == 0 ? Localization.Get("pl.shield.ready")

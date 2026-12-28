@@ -135,6 +135,7 @@ def build(bepinex=None):
 
     data.update({"sprites.json": sprites, "prefabs.json": prefabs})
     files["PenguinLogistics.dll"] = CS / "bin/Release/net6.0/PenguinLogistics.dll"
+    files["music/Neon-Dispatch.wav"] = ROOT / "music/Neon-Dispatch.wav"
     output = ROOT / "dist/PenguinLogistics.polymod"
     output.parent.mkdir(exist_ok=True)
     temp = output.with_suffix(".tmp")

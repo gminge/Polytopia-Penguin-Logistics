@@ -16,6 +16,7 @@
   "unit_names_plsora": {"English": "Sora", "Chinese": "空", "Chinese (Simplified)": "空"},
   "unit_names_plbison": {"English": "Bison", "Chinese": "拜松", "Chinese (Simplified)": "拜松"},
   "unit_names_plemperor": {"English": "Emperor", "Chinese": "大帝", "Chinese (Simplified)": "大帝"},
+  "pl_emperor_tip": {"English": "Emperor’s Juggernaut deals splash damage on movement (Stomp) and can then attack once (Dash).", "Chinese": "大帝的巨舰移动后对相邻敌军造成溅射伤害，随后仍可普攻一次（Dash）。", "Chinese (Simplified)": "大帝的巨舰移动后对相邻敌军造成溅射伤害，随后仍可普攻一次（Dash）。"},
   "pl_burst": {"English": "Sword Rain", "Chinese": "剑雨", "Chinese (Simplified)": "剑雨"},
   "pl_volley": {"English": "Double Shot", "Chinese": "双重狙击", "Chinese (Simplified)": "双重狙击"},
   "pl_stasis": {"English": "Stasis", "Chinese": "时停", "Chinese (Simplified)": "时停"},

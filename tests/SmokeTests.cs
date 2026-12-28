@@ -726,5 +726,72 @@ public static class SmokeTests
         Check(croissant.health == 170 - damages[1] && Charging(croissant, 3) &&
               Inspired(croissant) && croissant.GetDefence(state) == 300,
             "first shot spends Shield and Guard, second deals damage, Inspire remains");
+
+        // Sail the same route with an Imperius giant and with Emperor.
+        // The movement splash must resolve before the optional follow-up attack.
+        int stockStomp = 0;
+        foreach (bool emperor in new[] { false, true })
+        {
+            var captain = emperor ? player : enemy;
+            var shoreOwner = emperor ? enemy : player;
+            state.CurrentPlayerIndex = captain.Id;
+            foreach (var tile in map.Tiles)
+            {
+                tile.SetUnit(null);
+                tile.terrain = tile.coordinates.X <= 2 && tile.coordinates.Y >= 2
+                    ? TerrainData.Type.Water : TerrainData.Type.Field;
+                tile.SetExplored(captain.Id, true);
+            }
+            var passenger = Spawn(emperor ? "plemperor" : "giant", 1, 3, captain);
+            var bay = map.GetTile(passenger.coordinates);
+            var board = new EmbarkAction(captain.Id, bay.coordinates);
+            board.Execute(state);
+            board.CommitSubActionsToStack(state.ActionStack);
+            Resolve();
+            var ship = bay.unit;
+            Check(ship.type == UnitData.Type.Juggernaut && ship.HasAbility(UnitAbility.Type.Stomp) &&
+                  ship.HasAbility(UnitAbility.Type.Dash) == emperor && !ship.CanAttack(),
+                $"Juggernaut boards exhausted with Stomp, Dash={emperor}");
+            ship.moved = ship.attacked = false;
+            var near = Spawn("giant", 3, 3, shoreOwner);
+            var beside = Spawn("giant", 3, 4, shoreOwner);
+            var distantTarget = Spawn("giant", 4, 3, shoreOwner);
+            var sail = new MoveCommand(captain.Id, ship, new WorldCoordinates(2, 3));
+            Check(sail.IsValid(state, out _), "Juggernaut can sail");
+            sail.Execute(state);
+            Resolve();
+            int stomp = 400 - near.health;
+            Check(stomp > 0 && beside.health == near.health && distantTarget.health == 400,
+                "Juggernaut splashes both adjacent targets on movement");
+            var strikeAfterMove = new AttackCommand(captain.Id, ship, near.coordinates);
+            if (!emperor)
+            {
+                stockStomp = stomp;
+                Check(!ship.CanAttack() && !strikeAfterMove.IsValid(state, out _),
+                    "stock Juggernaut has no attack after moving");
+                continue;
+            }
+            Check(stomp == stockStomp && ship.moved && !ship.CanMove() && ship.CanAttack() &&
+                  ship.GetAttackOptions(state, ship.GetRange(state), false).Contains(near.coordinates) &&
+                  strikeAfterMove.IsValid(state, out _), "Emperor retains full Stomp and can attack after sailing");
+            var sailingSave = SerializationHelpers.ToByteArray(state, state.Version);
+            Check(SerializationHelpers.FromByteArray<GameState>(sailingSave, out var sailing) &&
+                  sailing.Map.GetTile(ship.coordinates).unit.HasAbility(UnitAbility.Type.Dash) &&
+                  strikeAfterMove.IsValid(sailing, out _), "Emperor's naval Dash survives a save after moving");
+            strikeAfterMove.Execute(state);
+            Resolve();
+            Check(near.health < beside.health && !ship.CanAttack() &&
+                  !new AttackCommand(captain.Id, ship, beside.coordinates).IsValid(state, out _),
+                "Emperor gets exactly one follow-up attack");
+            NextRound();
+            var beach = map.GetTile(new WorldCoordinates(3, 2));
+            var land = new MoveCommand(captain.Id, ship, beach.coordinates);
+            Check(land.IsValid(state, out _), "Emperor can land");
+            land.Execute(state);
+            Resolve();
+            Check(beach.unit?.type == passenger.type && !beach.unit.HasAbility(UnitAbility.Type.Dash) &&
+                  !beach.unit.CanAttack() && !gld.GetUnitData(UnitData.Type.Juggernaut).HasAbility(UnitAbility.Type.Dash),
+                "Emperor loses Dash on landing and the shared hull remains unchanged");
+        }
     }
 }

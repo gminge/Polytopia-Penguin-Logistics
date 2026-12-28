@@ -15,11 +15,11 @@
 
 ## 安装
 
-**模组 v0.8.0** · Steam 版 `2.18.3.16970` · [PolyMod 2.0.0](https://github.com/PolyModdingTeam/PolyMod/releases/tag/v2.0.0) · 本地单人
+**模组 v0.8.1** · Steam 版 `2.18.3.16970` · [PolyMod 2.0.0](https://github.com/PolyModdingTeam/PolyMod/releases/tag/v2.0.0) / [2.0.2](https://github.com/PolyModdingTeam/PolyMod/releases/tag/v2.0.2) · 本地单人
 
-已在 Linux x86-64 上测试，Windows 尚未实测。**更新前请备份存档，保留开局时的模组包。**
+已在 Linux x86-64 上测试，Windows 尚未实测。**更新前请备份存档，保留开局时的模组包。** 0.8.1 将配乐独立存放在模组包内，仍然只需安装一个文件。继续 0.8.0 的对局请使用原包。
 
-在仓库的 **Releases → Assets** 中下载 **PenguinLogistics.polymod**，按下方步骤安装。想自行编译的话，可以[在 Linux 上直接启动](#在-linux-上从源码启动)，也可以先[生成模组包](#从源码生成模组包)再手动安装。
+从 [GitHub Releases](https://github.com/gminge/Polytopia-Penguin-Logistics/releases) 下载 **PenguinLogistics.polymod**，按下方步骤安装。想自行编译的话，可以[在 Linux 上直接启动](#在-linux-上从源码启动)，也可以先[生成模组包](#从源码生成模组包)再手动安装。
 
 ### 已有模组包
 
@@ -75,7 +75,7 @@ python3 build.py
 | 拜松 | 剑士 | 5 | 2 回合 | **守护**使自己和相邻八格的己方干员防御力增加 0.5，各自受击一次后失效。 |
 | 蕾缪安 | 投石车 | 8 | 3 回合 | **双重狙击**从全图可见敌军中随机选取目标，最多射击两次，每发按 4 攻击力结算。 |
 | 莫斯提马 | 骑士 | 8 | 3 回合 | 普攻造成半伤溅射。**时停**以 1 攻击力命中周围十二格的可见敌军，使其下回合移动力减 1。 |
-| 大帝 | 巨人 | — | — | 升级城市时选择超级单位获得。入港后驾驶带金色撞角的巨舰。 |
+| 大帝 | 巨人 | — | — | 升级城市时选择超级单位获得。大帝的巨舰在水上拥有 **Dash**，移动后先对相邻敌军造成溅射伤害（Stomp），随后可选一个目标普攻一次。登陆后失去 Dash。 |
 
 <details>
 <summary>查看九名角色的基础属性</summary>
@@ -121,7 +121,7 @@ python3 build.py
 
 **为什么第一次启动进入了 Boot Camp？** 这是新配置的教程。领取开局星星后，通过 **Settings → Exit to Menu** 返回主菜单，再开始新对局。
 
-**读档提示 `Signature mismatch` 怎么办？** 换包可能导致 PolyMod 校验失败。请恢复开局时使用的原包。Linux 脚本的存档位于 `.play-linux/PersistentData/`，各版本共用此目录。例如，要继续 0.7.1 的对局，把原包放回 `dist/0.7.1/PenguinLogistics.polymod`，再运行 `bash play-linux.sh --v0.7.1`。
+**读档提示 `Signature mismatch` 怎么办？** 换包可能导致 PolyMod 校验失败。请恢复开局时使用的原包。Linux 脚本的存档位于 `.play-linux/PersistentData/`，各版本共用此目录。例如，要继续 0.8.0 的对局，把原包放回 `dist/0.8.0/PenguinLogistics.polymod`，再运行 `bash play-linux.sh --v0.8.0`。
 
 **Linux 启动时闪退怎么办？** 加载器初始化时偶尔会崩溃。脚本仅在模组加载完成前遇到退出码 134 或 139 时重试，最多三次。仍然失败时，请查看 `.play-linux/launch.log` 和 `.play-linux/BepInEx/LogOutput.log`。分享报错时请隐去个人信息和存档。
 

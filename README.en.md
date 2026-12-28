@@ -15,11 +15,11 @@ This unofficial mod adds Penguin Logistics to the Special Tribes roster. When yo
 
 ## Installation
 
-**Mod v0.8.0** · Steam build `2.18.3.16970` · [PolyMod 2.0.0](https://github.com/PolyModdingTeam/PolyMod/releases/tag/v2.0.0) · Local single-player
+**Mod v0.8.1** · Steam build `2.18.3.16970` · [PolyMod 2.0.0](https://github.com/PolyModdingTeam/PolyMod/releases/tag/v2.0.0) / [2.0.2](https://github.com/PolyModdingTeam/PolyMod/releases/tag/v2.0.2) · Local single-player
 
-Tested on Linux x86-64. Windows is untested. **Before updating, back up your saves and keep the package you started each match with.**
+Tested on Linux x86-64. Windows is untested. **Before updating, back up your saves and keep the package you started each match with.** Version 0.8.1 stores the theme as a separate WAV inside the same mod package. You still install just one file. Use the original package for matches started on 0.8.0.
 
-Download **PenguinLogistics.polymod** from **Releases → Assets**. The source ZIP is for building the mod yourself. You can [launch directly on Linux](#launch-from-source-on-linux) or [build a package](#build-a-package-from-source) for manual installation.
+Download **PenguinLogistics.polymod** from [GitHub Releases](https://github.com/gminge/Polytopia-Penguin-Logistics/releases). The source ZIP is for building the mod yourself. You can [launch directly on Linux](#launch-from-source-on-linux) or [build a package](#build-a-package-from-source) for manual installation.
 
 ### Install a mod package
 
@@ -75,7 +75,7 @@ The five active skills start charging when you recruit the operator. Each holds 
 | Bison | Swordsman | 5 | 2 turns | **Guard** gives Bison and your adjacent operators +0.5 DEF until each takes one enemy hit. |
 | Lemuen | Catapult | 8 | 3 turns | **Double Shot** fires up to twice at random visible enemies anywhere on the map. Each shot uses 4 ATK. |
 | Mostima | Knight | 8 | 3 turns | Normal attacks deal half damage as splash. **Stasis** hits visible enemies on the surrounding 12 tiles at 1 ATK and reduces their movement by 1 next turn. |
-| Emperor | Giant | — | — | Pick the Super Unit reward when leveling up a city. Emperor boards a Juggernaut with a golden ram. |
+| Emperor | Giant | — | — | Pick the Super Unit reward when leveling up a city. Emperor’s Juggernaut keeps **Stomp** and gains **Dash**. After sailing, it deals splash damage to adjacent enemies and can then attack one target. Emperor loses Dash on landing. |
 
 <details>
 <summary>Base stats for all nine characters</summary>
@@ -121,7 +121,7 @@ Put Croissant in Sora’s aura and have Bison cast Guard from an adjacent tile. 
 
 **Why did the game start in Boot Camp?** A fresh profile can open the tutorial. Collect the starting stars, then choose **Settings → Exit to Menu** and start a new game.
 
-**Why does my save say `Signature mismatch`?** Changing packages can fail PolyMod’s signature check. Restore the exact package you used to start the match. All versions of the Linux launcher share `.play-linux/PersistentData/`. For example, to resume a 0.7.1 game, put the original package at `dist/0.7.1/PenguinLogistics.polymod` and run `bash play-linux.sh --v0.7.1`.
+**Why does my save say `Signature mismatch`?** Changing packages can fail PolyMod’s signature check. Restore the exact package you used to start the match. All versions of the Linux launcher share `.play-linux/PersistentData/`. For example, to resume a 0.8.0 game, put the original package at `dist/0.8.0/PenguinLogistics.polymod` and run `bash play-linux.sh --v0.8.0`.
 
 **What if the Linux launcher crashes?** The loader can crash during initialization. The script retries up to three times for exit codes 134 and 139 only before the mods finish loading. If it still fails, check `.play-linux/launch.log` and `.play-linux/BepInEx/LogOutput.log`. Remove personal information and save data before sharing a report.
 

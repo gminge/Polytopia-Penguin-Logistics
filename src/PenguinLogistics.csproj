@@ -4,18 +4,20 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-    <Version>0.8.0</Version>
+    <Version>0.8.1</Version>
     <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
     <RestoreConfigFile>$(MSBuildThisFileDirectory)NuGet.Config</RestoreConfigFile>
   </PropertyGroup>
-  <ItemGroup>
-    <EmbeddedResource Include="../music/Neon-Dispatch.wav" LogicalName="PenguinLogistics.NeonDispatch.wav" />
-  </ItemGroup>
+  <Target Name="CheckModResources" BeforeTargets="CoreCompile">
+    <Error Condition="'@(EmbeddedResource)' != ''" Text="PolyMod requires loose assets. Package @(EmbeddedResource) in build.py instead of embedding it in the DLL." />
+  </Target>
   <ItemGroup Condition="'$(BepInExDir)' == ''">
+    <PackageReference Include="PolyMod" Version="2.0.0" IncludeAssets="compile" />
     <PackageReference Include="TheBattleOfPolytopia" Version="2.18.3.16970" />
     <PackageReference Include="BepInEx.Unity.IL2CPP" Version="6.0.0-be.788" />
   </ItemGroup>
   <ItemGroup Condition="'$(BepInExDir)' != ''">
+    <Reference Include="$(BepInExDir)/plugins/PolyMod.dll" Private="false" />
     <Reference Include="$(BepInExDir)/core/0Harmony.dll;$(BepInExDir)/core/BepInEx.Core.dll;$(BepInExDir)/core/Il2CppInterop.Runtime.dll"/>
     <Reference Include="$(BepInExDir)/interop/*.dll" Private="false"/>
   </ItemGroup>

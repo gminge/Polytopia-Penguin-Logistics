@@ -8,8 +8,18 @@ namespace PenguinLogistics;
 
 internal static class TribeMusic
 {
+    private static byte[]? themeBytes;
     private static AudioClip? theme;
     private static bool failed;
+
+    internal static void RegisterTheme()
+    {
+        // GameData runs after all scripts are loaded, regardless of ZIP entry order.
+        PolyMod.Loader.AddFileHandler(PolyMod.Loader.FileLoadStage.GameData, @"^Neon-Dispatch\.wav$", context =>
+        {
+            if (context.mod.id == "penguin_logistics") themeBytes = context.file.bytes;
+        });
+    }
 
     // PolyMod 2.0 does not decode WAVs. Supply the clip and let the game's
     // tribe music channel handle volume, transitions and the player's settings.
@@ -17,10 +27,10 @@ internal static class TribeMusic
     [HarmonyPatch(typeof(MusicData), nameof(MusicData.GetMusicAudioClip))]
     private static bool Resolve(TribeType type, ref AudioClip __result)
     {
-        if (failed || !TribeMenu.Penguin(type)) return true;
+        if (failed || themeBytes == null || !TribeMenu.Penguin(type)) return true;
         try
         {
-            if (theme == null) theme = LoadTheme();
+            if (theme == null) theme = LoadTheme(themeBytes);
             __result = theme;
             return false;
         }
@@ -40,7 +50,7 @@ internal static class TribeMusic
     private static void SyncTheme()
     {
         const AudioManager.AudioSourceTypes channel = AudioManager.AudioSourceTypes.TribeMusic;
-        if (failed || ++frames < 10) return;
+        if (failed || themeBytes == null || ++frames < 10) return;
         frames = 0;
         if (MapRenderer.Current == null || GameManager.GameState == null) return;
         var player = GameManager.LocalPlayer;
@@ -66,10 +76,9 @@ internal static class TribeMusic
         else if (source.volume == 0f) AudioManager.FadeAudioSource(channel, 0.8f);
     }
 
-    private static unsafe AudioClip LoadTheme()
+    private static unsafe AudioClip LoadTheme(byte[] wav)
     {
-        using var stream = typeof(TribeMusic).Assembly.GetManifestResourceStream("PenguinLogistics.NeonDispatch.wav")
-            ?? throw new FileNotFoundException("Missing embedded tribe music");
+        using var stream = new MemoryStream(wav, writable: false);
         using var reader = new BinaryReader(stream);
         // The packaged master is a stereo PCM16 WAV with a standard 44-byte header.
         stream.Position = 12;

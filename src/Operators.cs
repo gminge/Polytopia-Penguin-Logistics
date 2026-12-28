@@ -9,6 +9,7 @@ public static class Operators
 {
     public static void Load(ManualLogSource logger)
     {
+        TribeMusic.RegisterTheme();
         var harmony = new Harmony("penguin_logistics.operators");
         harmony.PatchAll(typeof(Operators));
         harmony.PatchAll(typeof(Effects));
@@ -28,6 +29,23 @@ public static class Operators
     {
         if (unit == null || (int)unit.type < 1000) return Skill.None;
         return Rules.For(EnumCache<UnitData.Type>.GetName(unit.type));
+    }
+
+    // Vanilla giants use the same hull. Check the passenger even after a save or conversion.
+    internal static bool IsEmperorShip(UnitState? unit)
+    {
+        if (unit?.type != UnitData.Type.Juggernaut) return false;
+        var passenger = unit.passengerUnit;
+        return passenger != null && (int)passenger.type >= 1000 &&
+            EnumCache<UnitData.Type>.GetName(passenger.type) == "plemperor";
+    }
+
+    // Let the game handle the attack and the original Stomp independently.
+    [HarmonyPostfix, HarmonyPatch(typeof(UnitDataExtensions), nameof(UnitDataExtensions.HasAbility),
+        typeof(UnitState), typeof(UnitAbility.Type))]
+    private static void EmperorDash(UnitState unit, UnitAbility.Type ability, ref bool __result)
+    {
+        if (!__result && ability == UnitAbility.Type.Dash && IsEmperorShip(unit)) __result = true;
     }
 
     internal static int Remaining(UnitState u, GameState state, Skill skill) =>
